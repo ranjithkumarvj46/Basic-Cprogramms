@@ -1,0 +1,271 @@
+1./// REVERSE AN ARRAY 
+#include <stdio.h>
+
+int main() {
+    int n, a[100], i, temp;
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    for(i = 0; i < n / 2; i++) {
+        temp = a[i];
+        a[i] = a[n - 1 - i];
+        a[n - 1 - i] = temp;
+    }
+
+    for(i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    return 0;
+}
+
+
+
+
+2./// Count the duplicate elements 
+#include <stdio.h>
+
+int main() {
+    int n, a[100], i, j, count = 0;
+
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    for(i = 0; i < n; i++) {
+        for(j = i + 1; j < n; j++) {
+            if(a[i] == a[j]) {
+                count++;
+                break;
+            }
+        }
+    }
+
+    printf("%d", count);
+
+    return 0;
+}
+
+
+
+3.///UNIQUE ELEMENTS 
+
+#include <stdio.h>
+
+int main() {
+    int n, a[100], i, j, c;
+
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    for(i = 0; i < n; i++) {
+        c = 0;
+        for(j = 0; j < n; j++) {
+            if(a[i] == a[j])
+                c++;
+        }
+        if(c == 1)
+            printf("%d ", a[i]);
+    }
+
+    return 0;
+}
+
+
+4.///Merge Two Sorted Arrays
+
+#include <stdio.h>
+
+int main() {
+    int a[50], b[50], c[100];
+    int n1, n2, i = 0, j = 0, k = 0;
+
+    scanf("%d", &n1);
+    for(i = 0; i < n1; i++)
+        scanf("%d", &a[i]);
+
+    scanf("%d", &n2);
+    for(j = 0; j < n2; j++)
+        scanf("%d", &b[j]);
+
+    i = j = 0;
+
+    while(i < n1 && j < n2) {
+        if(a[i] < b[j])
+            c[k++] = a[i++];
+        else
+            c[k++] = b[j++];
+    }
+
+    while(i < n1)
+        c[k++] = a[i++];
+
+    while(j < n2)
+        c[k++] = b[j++];
+
+    for(i = 0; i < k; i++)
+        printf("%d ", c[i]);
+
+    return 0;
+}
+
+
+
+5.///Frequency of Elements
+
+#include <stdio.h>
+
+int main() {
+    int n, a[100], i, j, count, visited[100] = {0};
+
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    for(i = 0; i < n; i++) {
+        if(visited[i])
+            continue;
+
+        count = 1;
+
+        for(j = i + 1; j < n; j++) {
+            if(a[i] == a[j]) {
+                count++;
+                visited[j] = 1;
+            }
+        }
+
+        printf("%d -> %d\n", a[i], count);
+    }
+
+    return 0;
+}
+
+
+
+6.////Insert an Element into a Sorted Array
+
+#include <stdio.h>
+
+int main() {
+    int n, a[100], i, item;
+
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    scanf("%d", &item);
+
+    i = n - 1;
+
+    while(i >= 0 && a[i] > item) {
+        a[i + 1] = a[i];
+        i--;
+    }
+
+    a[i + 1] = item;
+    n++;
+
+    for(i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    return 0;
+}
+
+
+
+7./////Check Whether Array is Palindrom
+
+#include <stdio.h>
+
+int main() {
+    int n, a[100], i, flag = 1;
+
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    for(i = 0; i < n / 2; i++) {
+        if(a[i] != a[n - 1 - i]) {
+            flag = 0;
+            break;
+        }
+    }
+
+    if(flag)
+        printf("Palindrome");
+    else
+        printf("Not Palindrome");
+
+    return 0;
+}
+
+
+8.////Remove Duplicate Elements
+
+#include <stdio.h>
+
+int main() {
+    int n, a[100], i, j, k;
+
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    for(i = 0; i < n; i++) {
+        for(j = i + 1; j < n; j++) {
+            if(a[i] == a[j]) {
+                for(k = j; k < n - 1; k++)
+                    a[k] = a[k + 1];
+                n--;
+                j--;
+            }
+        }
+    }
+
+    for(i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    return 0;
+}
+
+
+
+
+9.////Most Frequent Element
+
+#include <stdio.h>
+
+int main() {
+    int n, a[100], i, j, max = 0, ele;
+
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    for(i = 0; i < n; i++) {
+        int count = 1;
+        for(j = i + 1; j < n; j++) {
+            if(a[i] == a[j])
+                count++;
+        }
+
+        if(count > max) {
+            max = count;
+            ele = a[i];
+        }
+    }
+
+    printf("%d", ele);
+
+    return 0;
+}
